@@ -15,10 +15,13 @@ To get the most out of your bot and build trust with your users, take advantage 
 - Run **multiple bot accounts** from a single dashboard - each with its own credentials, rates, and config
 - Auto-accepts trade offers based on your configured rates - no manual input needed
 - Live dashboard with inventory, trade history, rates, and logs
-- Chat commands so users can check prices and request trades directly on Steam
+- Chat commands so users can check prices and request trades on Steam, on your bot page, or on Discord and Telegram
+- Web Chat (new in 3.0.3) - traders can talk to your bot on its page on SteamTradeBots.com, with no friend request. See [Web Chat](#web-chat)
+- Chat Bridge - run your bots from Discord or Telegram, see [Chat Bridge](#chat-bridge-discord--telegram)
+- `!CHECK` only suggests a sale the bot's gems can pay for
 - SteamTradeBots.com listing integration - your bot stays listed and up to date automatically
 - Supply Feed - place your rates on the market ladder (undercut, low, mid, high, overcut) and let the bot keep them there automatically, inside a safety net of hard limits, a step limiter, feed sanity checks and a spread guard; per-currency follow, and your own bots never undercut each other
-- Steam browser version keeps itself current - Steam rejects trade confirmations from bots that claim an outdated browser version; the bot checks the current Chrome version daily and tells you when a restart will apply a newer one
+- Steam browser version keeps itself current - Steam rejects trade confirmations from bots that claim an outdated browser version; the bot looks up the current Chrome version and applies a newer one while it runs, with no restart
 - Persistent trade history with profit tracking across restarts
 - Sack of Gems auto-unpack - when a trade requires a partial gem amount, the bot automatically unpacks only the minimum number of sacks needed to cover the trade; no manual unpacking required
 - Steam rate-limit resilience - smart inventory caching, spaced retries, serialized mobile confirmations with shared backoff, and a minimal background traffic profile keep trades flowing even when Steam throttles busy IPs (VPS-friendly)
@@ -65,11 +68,11 @@ Monitor all configured bots from a single grid view. Each card shows live status
 
 Configure your Steam credentials, Web API Key, Shared Secret, Identity Secret, and admin settings. All sensitive fields are hidden behind a reveal toggle.
 
-This page also holds the **Inventory Method** setting: leave it on **Steam** (default, free), or switch to **SteamApis** with an API key from [steamapis.com](https://steamapis.com) if your bot runs on a VPS whose IP Steam rate-limits heavily — inventory loading then bypasses Steam's limits entirely. Their free tier (500 requests/month) covers a typical small bot. Restart the bot after changing this setting.
+This page also holds the **Inventory Method** setting: leave it on **Steam** (default, free), or switch to **ExpressLoad** (API key from [express-load.com](https://express-load.com), credits are paid with TF2 keys) or **SteamApis** (API key from [steamapis.com](https://steamapis.com)) if your bot runs on a VPS whose IP Steam rate-limits heavily - inventory loading then bypasses Steam's limits entirely. The SteamApis free tier (500 requests/month) covers a typical small bot. Restart the bot after changing this setting.
 
-The **Friend-list Status Text** field lets you design what the bot shows as its "game" in friend lists, built from live values: `{gems}` `{keys_tf2}` `{keys_tod}` and the rates `{buy_tf2}` `{sell_tf2}` `{buy_tod}` `{sell_tod}` — e.g. `{gems} gems - {buy_tf2}/{sell_tf2} (!Help)`. It updates automatically as stock and rates change; leave it empty for the default.
+The **Friend-list Status Text** field lets you design what the bot shows as its "game" in friend lists, built from live values: `{gems}` `{keys_tf2}` `{keys_tod}` and the rates `{buy_tf2}` `{sell_tf2}` `{buy_tod}` `{sell_tod}` - e.g. `{gems} gems - {buy_tf2}/{sell_tf2} (!Help)`. It updates automatically as stock and rates change; leave it empty for the default.
 
-> **VPS tip:** Steam rate-limits by IP, and budget hosting ranges shared with many other bots often arrive pre-throttled. We recommend a premium VPS provider with a clean, dedicated IP. Quick test on any new VPS: open `https://steamcommunity.com/inventory/<your-bot-steamid64>/753/6` in a browser — a JSON response means the IP is fine; an immediate error on the first request means the range is throttled.
+> **VPS tip:** Steam rate-limits by IP, and budget hosting ranges shared with many other bots often arrive pre-throttled. We recommend a premium VPS provider with a clean, dedicated IP. Quick test on any new VPS: open `https://steamcommunity.com/inventory/<your-bot-steamid64>/753/6` in a browser - a JSON response means the IP is fine; an immediate error on the first request means the range is throttled.
 
 ![Bot Account](https://steamtradebots.com/assets/images/Bots/SteamGemBot/Botacc.png)
 
@@ -182,11 +185,34 @@ Send gems, TF2 Keys, or Tour of Duty Tickets from the bot to any Steam account. 
 ![Withdraw](https://steamtradebots.com/assets/images/Bots/SteamGemBot/Withdraw.png)
 
 
+## Web Chat
+
+Traders can talk to your bot in a chat window on its page on SteamTradeBots.com. They do not need to add the bot as a friend, and trades still arrive as normal Steam trade offers. Web Chat is new in 3.0.3.
+
+### Turn it on
+
+1. Your bot must be listed and visible on SteamTradeBots.com.
+2. In the app, enter the bot's Steam Trade Bots API key under **STB Listing**. You find the key on the bot's card in **My Bots** on the website.
+3. On the website, open **My Bots** and press **Enable Web Chat** on the bot.
+4. Start the bot. It can take up to 5 minutes to show as online.
+
+Do this once for each bot. The chat is online only while the bot is running.
+
+### What traders can do there
+
+| | Commands |
+|---|---|
+| Without signing in | Help, rates, stock, owner |
+| After **Sign in with Steam** | Check my account, what can I sell, quote, buy, sell, message the owner |
+
+The chat shows a button for each command this bot really offers: a currency is offered only when you have set a rate for it. A trader who orders is asked for their trade URL. Your rates apply as usual. The **Steam Chat** switch does not affect Web Chat.
+
+
 ## Chat Bridge (Discord & Telegram)
 
 Let your traders use the bot from **Discord** or **Telegram** instead of Steam chat. Trading still happens through normal Steam trade offers, only the conversation moves.
 
-**Why you might want this.** Steam counts what your account *sends*. A bot that greets every new friend, answers every mistyped command and prints a long help list is producing a lot of outbound messages, and that is what gets an account flagged. The Chat Bridge gives traders a better place to talk, and quietens Steam chat right down.
+**Why you might want this.** Steam counts what your account *sends*. A bot that greets every new friend, answers every mistyped command and prints a long help list is producing a lot of outbound messages, and that is what gets an account flagged. The Chat Bridge gives traders a better place to talk, and lets you switch Steam chat off per bot.
 
 **One Discord bot runs all of your bots.** These settings are app-wide, not per bot, so you only ever need a single token no matter how many bots you run.
 
@@ -216,7 +242,7 @@ Linking is one command and one Steam message, once, forever.
 
 ### 2. Invite it to your server
 
-Start the card bot with the token saved, then open the **Logs** page. The bot prints an invite link at startup:
+Start the gem bot with the token saved, then open the **Logs** page. The bot prints an invite link at startup:
 
 ```
 [Bridge] Invite this bot with https://discord.com/api/oauth2/authorize?client_id=...
@@ -230,11 +256,11 @@ Open that link and pick your server. The permissions it asks for are View Channe
 
 **Chat Bridge** page → **Discord Bot Token** → tick **Accept commands on Discord** → **Save**, then **Stop and Start** the bot. The bridge only attaches when a fresh Steam session comes up.
 
-### 4. Server ID (recommended)
+### 4. Server ID (optional)
 
 In Discord, turn on **Settings → Advanced → Developer Mode**. Right-click your server name → **Copy Server ID**, and paste it into **Server ID**.
 
-Without this, Discord can take up to an hour to publish your commands the first time. With it, they appear immediately. Worth setting even if you only use it while testing.
+Only needed if every command shows up twice in your server, which older versions caused by registering the commands to the server as well as globally. With the Server ID set, the bot clears that extra copy each time it starts. Commands are registered globally either way, so they work in your server and in DMs.
 
 ---
 
@@ -243,7 +269,7 @@ Without this, Discord can take up to an hour to publish your commands the first 
 Each of your bots gets its own channel, named after it, so traders always know which bot they are talking to. **The channel is the bot.**
 
 ```
-CARD BOTS
+GEM BOTS
   # low          talks to "Low"
   # high         talks to "High"
   # gem-trader   talks to "Gem Trader"
@@ -258,7 +284,7 @@ A command typed in `#low` goes to Low and nowhere else. No arguments, nothing to
 3. Paste it into **Bot Channels Category ID** on the Chat Bridge page and **Save**.
 4. Click **Create / update bot channels**.
 
-Every bot you have configured gets a channel, including when you only run one, so the category always reads as a complete list. Each channel gets a pinned line saying which bot it belongs to, and its topic shows live rates and stock.
+Every bot you have configured gets a channel, including when you only run one, so the category always reads as a complete list. Each channel gets a pinned line saying which bot it belongs to, and its topic shows the bot name.
 
 ### It keeps itself in order
 
@@ -318,17 +344,23 @@ command line is split on spaces. `/botlist` always shows the form that works.
 
 ## What changes on Steam
 
-Once a bridge is running, Steam chat stops being a menu and becomes a signpost.
+Nothing, until you switch a bot's Steam chat off. Then, with a bridge running, Steam chat stops being a menu and becomes a signpost.
 
-| | Bridge off | Bridge on |
+| | Switch on (default) | Switch off, bridge running |
 |---|---|---|
 | New friend | Full welcome message | Short greeting pointing at Discord or Telegram |
 | `!HELP` | The full command list | One line pointing at Discord or Telegram |
 | An unknown `!command` | "Unknown command" reply | Silence |
-| Someone spamming | Three warnings, then unfriended | Silently timed out, then unfriended |
+| Someone spamming (with Spam protection on) | Three warnings, then unfriended | Silently timed out, then unfriended |
 | Trading commands | All work | Handled on Discord or Telegram instead |
 
-Every message is worded one of **15 different ways**, because sending identical text to everybody is exactly what looks automated. The bot also pauses and shows Steam's typing indicator rather than replying instantly.
+**Each bot has its own switch**, under **Maintenance > Steam Chat > Answer traders on Steam chat**. It is **on** by default. Switch it **off** to keep your Steam account safer: the bot stops chatting with traders on Steam, so there is less risk of it being reported or flagged. Traders talk to it on your bot page on SteamTradeBots.com (Web Chat, needs your SteamTradeBots API key), on Discord or on Telegram. With no bridge running, a switched off bot says nothing on Steam at all.
+
+**Turn [Web Chat](#web-chat) on first**, so traders still have a place to talk on your bot page.
+
+**Tip:** if you switch it off, put the link to your bot page on SteamTradeBots.com in your bot's Steam profile, so traders know where to talk to it.
+
+Each signpost message is worded one of **15 different ways**, because sending identical text to everybody is exactly what looks automated. The bot also pauses and shows Steam's typing indicator rather than replying instantly.
 
 **You are exempt.** Admin SteamIDs keep full command access on Steam, so you never lose control of your own bot.
 
@@ -341,15 +373,13 @@ Two options under **Telling traders where to go**:
 - **Point at my profile** (default). The bot says *"the invite is on my Steam profile"* and never types a link. Steam scores accounts that send links, so this is the quieter choice. **Put your invite in your Steam profile summary first**, or traders hit a dead end.
 - **Post the actual invite link**. Simpler for traders, at the cost of every message carrying a URL.
 
-Either way, fill in **Server Invite Link** with the `https://discord.gg/...` invite you hand to traders. That field is what arms the whole quiet mode: with nowhere to send people, the bot stays talkative on Steam rather than pointing at nothing.
-
-> The friend-list status line on the **Bot Settings** page now understands `{discord}` and `{telegram}` too, so you can advertise your invite there without the bot sending anything at all.
+Either way, fill in **Server Invite Link** with the `https://discord.gg/...` invite you hand to traders. That field is where the signpost points: with no invite there and no Telegram, a switched off bot says nothing at all on Steam.
 
 ---
 
 ### Offering a Steam group invite
 
-Off by default. Switch on **Offer a Steam group invite** and give it a group ID, and the signpost
+Off by default. Switch on **Offer a Steam group invite** and give it a group ID, and on bots with Steam chat switched off the signpost
 gains one closing line:
 
 > Nearly everything runs through Discord now, nicer for everybody trading. The invite is on my
@@ -390,7 +420,8 @@ The bot checks the trade URL actually belongs to the account they verified, so n
 | What you see | What it means |
 |---|---|
 | *"That kind of interaction is not handled here"* | **Interactions Endpoint URL is set** in the Discord developer portal. Clear it. |
-| *"This command is outdated"* | Discord is still publishing your commands. Set the **Server ID** for instant registration, and press Ctrl+R in Discord. |
+| *"This command is outdated"* | Discord is still publishing your commands. Wait a minute and press Ctrl+R in Discord. |
+| Every command is listed twice | Left over from an older version that also registered the commands to your server. Set the **Server ID**, restart the bot once, then press Ctrl+R in Discord. |
 | Commands do not appear at all | The bot was invited without the `applications.commands` scope. Re-invite using the link in your Logs. |
 | Channels are not created | The bot is missing **Manage Channels** on that category, or the Category ID is a name rather than an id. |
 | Duplicate channels | Give the bot **View Channels** on the category. It cannot see what it already made. |
@@ -420,6 +451,8 @@ Manage the bot's friend list automatically. Configure:
 - Auto-reject group invites
 - Auto-cleanup old friends who haven't traded recently
 - Maximum friend list size
+- **Spam protection**: time out, and later unfriend, people who send too many messages. Off by default
+- **Steam Chat**: whether the bot answers traders on Steam at all. On by default, see [What changes on Steam](#what-changes-on-steam)
 
 ![Maintenance](https://steamtradebots.com/assets/images/Bots/SteamGemBot/Maintenance.png)
 
@@ -428,14 +461,16 @@ Manage the bot's friend list automatically. Configure:
 
 Raw bot log output. Shows INFO, WARN, and ERROR entries. Supports one-click clear.
 
-The **🛟 Support Report** button gathers everything support needs — app version, OS, bot state, and the recent log — into one report, copied to your clipboard and saved as a file. Passwords, secrets, and API keys are never included. If something goes wrong, send that one paste instead of screenshots.
+The **🛟 Support Report** button gathers everything support needs - app version, OS, bot state, and the recent log - into one report, copied to your clipboard and saved as a file. Passwords, secrets, and API keys are never included. If something goes wrong, send that one paste instead of screenshots.
 
 ![Logs](https://steamtradebots.com/assets/images/Bots/SteamGemBot/Logs.png)
 
 
 ## Chat Commands
 
-Users can interact with the bot directly over Steam chat:
+> Traders can also use these on your bot page on SteamTradeBots.com (see [Web Chat](#web-chat)), on Discord or on Telegram. For a safer Steam account, switch **Maintenance > Steam Chat** off. See [Chat Bridge](#chat-bridge-discord--telegram). The Steam chat column below works with the switch on, which is the default.
+
+Users order with these commands:
 
 | Steam chat | Discord / Telegram | What it does | Needs |
 |---|---|---|---|
@@ -443,8 +478,8 @@ Users can interact with the bot directly over Steam chat:
 | `!PRICES` | `/rates` | My current buy and sell rates | anyone |
 | `!STOCK` | `/stock` | How many gems and keys I have | anyone |
 | `!OWNER` | `/owner` | My owner Steam profile | anyone |
-| `!CHECK` | `/check` | What I could buy from you | SteamID |
-| `!SELLCHECK` | `/sellcheck` | What I could sell you | SteamID |
+| `!CHECK` | `/check` | What you can trade, based on your inventory | SteamID |
+| `!SELLCHECK` | `/sellcheck` | Which of your keys and tickets I can take for gems | SteamID |
 | `!SUPPORT <msg>` | `/support <msg>` | Send a message to my owner | SteamID |
 | `!CHECKTF <n>` | `/quote tf2 <n>` | What an amount would get you (no offer sent) (TF2 keys) | SteamID |
 | `!CHECKTOD <n>` | `/quote tod <n>` | What an amount would get you (no offer sent) (ToD tickets) | SteamID |
@@ -461,18 +496,18 @@ unproven account.
 The two spellings are the same command. With the Chat Bridge running the bot rewrites its own
 replies as well, so a usage hint that reads `!BUYTF 5` on Steam reads `/buy tf2 5` on Discord. A trader is never shown a command they cannot type.
 
-
 **On Telegram with more than one bot, name the one you want:** `/rates bot:Low`, `/check bot:Low`.
 Discord does not need this, because the channel already says which bot you are talking to. Telegram
 has no channels, so the name goes on the command. It can sit anywhere in the line and is never
 treated as an argument. A bot called "Gem Trader" also answers to `bot:gem-trader`. With only one
 bot running you can leave it off entirely.
-**Discord and Telegram only.** These are about the bridge itself, so they have no Steam chat
 
 `/botlist` on Telegram shows every bot, whether it is online, and exactly what to type for each.
 It is a Telegram command only: on Discord the channel already tells you which bot you are talking
 to, so there is nothing to list.
-spelling. A trader runs them in the bot's channel or in a direct message.
+
+**Discord and Telegram only.** These commands are about linking your account, so they have no Steam
+chat spelling. A trader runs them in the bot's channel or in a direct message.
 
 | Command | What it does |
 |---|---|
@@ -499,7 +534,7 @@ Try out our 6-month plan or get a lifetime license!
 - A Steam account dedicated to being the bot
 - Steam Web API Key ([get one here](https://steamcommunity.com/dev/apikey))
 - Shared Secret and Identity Secret from your Steam authenticator (SteamDesktopAuthenticator or WinAuth)
-- A valid Steam Card Bot license
+- A valid Steam Gem Bot license
 
 ---
 
