@@ -17,6 +17,8 @@ To get the most out of your bot and build trust with your users, take advantage 
 - Live dashboard with inventory, trade history, rates, and logs
 - Chat commands so users can check prices and request trades on Steam, on your bot page, or on Discord and Telegram
 - Web Chat (new in 3.0.3) - traders can talk to your bot on its page on SteamTradeBots.com, with no friend request. See [Web Chat](#web-chat)
+- Aliases (new in 3.0.5) - pick your own words for BUY and SELL in Steam chat, for example GET and GIVE. See [Aliases](#aliases)
+- SteamSets listing (new in 3.0.5) - list your bot on SteamSets as well, with an on/off switch for every listing service
 - Chat Bridge - run your bots from Discord or Telegram, see [Chat Bridge](#chat-bridge-discord--telegram)
 - `!CHECK` only suggests a sale the bot's gems can pay for
 - SteamTradeBots.com listing integration - your bot stays listed and up to date automatically
@@ -94,6 +96,12 @@ Set how many gems the bot gives or requires per TF2 Key and Tour of Duty Ticket.
 Connect your API Key to the #1 verified **Steam bot listing** at SteamTradeBots.com. Keep your listing live and up to date with your current rates and stock automatically, and instantly sync with the STB Chrome Extension for verified profile banners.
 
 ![STB Listing](https://steamtradebots.com/assets/images/Bots/SteamGemBot/STBlisting.png)
+
+The same page also takes a **Steambot.info** key and a **SteamSets** bot key. For SteamSets, sign in on [steamsets.com](https://steamsets.com), list the bot under **Your bots**, and paste the bot key (`ssbot_...`, shown once). SteamSets charges its own monthly fee for each listed bot. It gets your gems-per-key rates, gem and key stock, whether the bot is online, who it accepts (VAC banned users, trade banned users), the items that count as payment (TF2 keys, ToD tickets, Sack of Gems and Gems), its language (English) and its commands.
+
+Steambot.info and SteamSets each have an **on/off switch** on that page. Switching one off stops its updates at once and keeps the key saved, so you can switch it on again at any time. Without a click, a service with a key stays on.
+
+SteamSets only gets what your bot has on. A currency with no rate is left out, with its payment items and commands: a bot with only TF2 keys lists only TF2 keys. The accept rules (VAC banned users, trade banned users) follow your **Maintenance** reject switches and only count when a Steam Web API key is set, because that is when the bot really checks.
 
 ## Supply Feed
 
@@ -184,6 +192,17 @@ Send gems, TF2 Keys, or Tour of Duty Tickets from the bot to any Steam account. 
 
 ![Withdraw](https://steamtradebots.com/assets/images/Bots/SteamGemBot/Withdraw.png)
 
+
+## Aliases
+
+Use your own words for **BUY** and **SELL** in Steam chat. Open the **Aliases** page, type a word for each (for example **GET** for BUY and **GIVE** for SELL) and press **Save**. The page shows every command the words create.
+
+- A trader types `!GETTF 5` and the bot runs `!BUYTF 5`. The usual commands keep working too.
+- Everything the bot types on Steam uses your words: `!HELP`, hints and replies say `!GETTF` and "Get" where they said `!BUYTF` and "Buy".
+- Pick words with the same direction: BUY is whoever gets something, SELL is whoever hands something over. The bot uses the word in sentences too.
+- A word is 2 to 10 letters, cannot contain BUY or SELL, and cannot be a command that already exists. Leave a field empty to keep the normal word.
+- It changes Steam chat only. Discord, Telegram and Web Chat keep their own commands, and your friend-list status text is not changed. It applies at once, no restart.
+- The command list your bot sends to SteamSets shows your words too, never buy or sell.
 
 ## Web Chat
 
