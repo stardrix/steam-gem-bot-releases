@@ -48,7 +48,7 @@ To get the most out of your bot and build trust with your users, take advantage 
 
 Live overview of the bot's status, inventory, uptime, and recent trades at a glance.
 
-![Dashboard](https://www.steamtradebots.com/assets/images/Bots/SteamGemBot/Dashboard.png?v=1798215798)
+![Dashboard](https://www.steamtradebots.com/assets/images/Bots/SteamGemBot/Dashboard.png?v=1798375619)
 
 
 ## Multi-Bot Support
@@ -65,7 +65,7 @@ Run multiple Steam accounts from one dashboard. Each bot has its own credentials
 
 Monitor all configured bots from a single grid view. Each card shows live status, uptime, and trade count. Start or stop any bot directly from here without switching accounts.
 
-![Bot Overview](https://www.steamtradebots.com/assets/images/Bots/SteamGemBot/BotOverview.png?v=1798215798)
+![Bot Overview](https://www.steamtradebots.com/assets/images/Bots/SteamGemBot/BotOverview.png?v=1798375619)
 
 
 ## Bot Account
@@ -78,7 +78,7 @@ The **Friend-list Status Text** field lets you design what the bot shows as its 
 
 > **VPS tip:** Steam rate-limits by IP, and budget hosting ranges shared with many other bots often arrive pre-throttled. We recommend a premium VPS provider with a clean, dedicated IP. Quick test on any new VPS: open `https://steamcommunity.com/inventory/<your-bot-steamid64>/753/6` in a browser - a JSON response means the IP is fine; an immediate error on the first request means the range is throttled.
 
-![Bot Account](https://www.steamtradebots.com/assets/images/Bots/SteamGemBot/Botacc.png?v=1798215798)
+![Bot Account](https://www.steamtradebots.com/assets/images/Bots/SteamGemBot/Botacc.png?v=1798375619)
 
 
 ## Rates
@@ -90,14 +90,14 @@ Set how many gems the bot gives or requires per TF2 Key and Tour of Duty Ticket.
 | **Buy (gems/key)** | Gems the bot gives the user per key |
 | **Sell (gems/key)** | Gems the user must pay per key |
 
-![Rates](https://www.steamtradebots.com/assets/images/Bots/SteamGemBot/Rates.png?v=1798215798)
+![Rates](https://www.steamtradebots.com/assets/images/Bots/SteamGemBot/Rates.png?v=1798375619)
 
 
 ## STB Listing
 
 Connect your API Key to the #1 verified **Steam bot listing** at SteamTradeBots.com. Keep your listing live and up to date with your current rates and stock automatically, and instantly sync with the STB Chrome Extension for verified profile banners.
 
-![STB Listing](https://www.steamtradebots.com/assets/images/Bots/SteamGemBot/STBlisting.png?v=1798215798)
+![STB Listing](https://www.steamtradebots.com/assets/images/Bots/SteamGemBot/STBlisting.png?v=1798375619)
 
 The same page also takes a **Steambot.info** key and a **SteamSets** bot key. For SteamSets, sign in on [steamsets.com](https://steamsets.com), list the bot under **Your bots**, and paste the bot key (`ssbot_...`, shown once). SteamSets charges its own monthly fee for each listed bot. It gets your gems-per-key rates, gem and key stock, whether the bot is online, who it accepts (VAC banned users, trade banned users), the items that count as payment (TF2 keys, ToD tickets, Sack of Gems and Gems), its language (English) and its commands.
 
@@ -168,7 +168,7 @@ A side you never touched keeps its default, so an owner who never opens the page
 
 **Fetch Now is a true preview.** It shows each suggestion with its verdict (applied, capped at your limit, or held), plus what the next automatic run would change. If the feed cannot be fetched, the message tells you what happened and what to do; a rejected key means your Supplier subscription on steamtradebots.com needs checking.
 
-![Supply Feed](https://www.steamtradebots.com/assets/images/Bots/SteamGemBot/Supplyfeed.png?v=1798215798)
+![Supply Feed](https://www.steamtradebots.com/assets/images/Bots/SteamGemBot/Supplyfeed.png?v=1798375619)
 
 ## Trade History
 
@@ -178,28 +178,28 @@ Persistent trade log that survives restarts. Filter by **Today**, **7 Days**, or
 - Net gems received vs sent
 - Net TF2 Keys and Tour of Duty Tickets
 
-![Trade History](https://www.steamtradebots.com/assets/images/Bots/SteamGemBot/TradeHistory.png?v=1787848961)
+![Trade History](https://www.steamtradebots.com/assets/images/Bots/SteamGemBot/TradeHistory.png?v=1798375619)
 
 
 ## Deposit
 
 Displays the bot's trade URL so you can send items to the bot directly from another account.
 
-![Deposit](https://www.steamtradebots.com/assets/images/Bots/SteamGemBot/Deposit.png?v=1787848961)
+![Deposit](https://www.steamtradebots.com/assets/images/Bots/SteamGemBot/Deposit.png?v=1798375619)
 
 
 ## Withdraw
 
 Send gems, TF2 Keys, or Tour of Duty Tickets from the bot to any Steam account. Admin only.
 
-![Withdraw](https://www.steamtradebots.com/assets/images/Bots/SteamGemBot/Withdraw.png?v=1798215798)
+![Withdraw](https://www.steamtradebots.com/assets/images/Bots/SteamGemBot/Withdraw.png?v=1798375619)
 
 
 ## Aliases
 
 Use your own words for **BUY** and **SELL** in Steam chat. Open the **Aliases** page, type a word for each (for example **GET** for BUY and **GIVE** for SELL) and press **Save**. The page shows every command the words create.
 
-![Aliases](https://www.steamtradebots.com/assets/images/Bots/SteamGemBot/Aliases.png?v=1798215798)
+![Aliases](https://www.steamtradebots.com/assets/images/Bots/SteamGemBot/Aliases.png?v=1798375619)
 
 - A trader types `!GETTF 5` and the bot runs `!BUYTF 5`. The usual commands keep working too.
 - Everything the bot types on Steam uses your words: `!HELP`, hints and replies say `!GETTF` and "Get" where they said `!BUYTF` and "Buy".
@@ -238,7 +238,7 @@ The chat shows a button for each command this bot really offers: a currency is o
 
 Let your traders use the bot from **Discord** or **Telegram** instead of Steam chat. Trading still happens through normal Steam trade offers, only the conversation moves.
 
-![Chat Bridge](https://www.steamtradebots.com/assets/images/Bots/SteamGemBot/ChatBridge.png?v=1798215798)
+![Chat Bridge](https://www.steamtradebots.com/assets/images/Bots/SteamGemBot/ChatBridge.png?v=1798375619)
 
 **Why you might want this.** Steam counts what your account *sends*. A bot that greets every new friend, answers every mistyped command and prints a long help list is producing a lot of outbound messages, and that is what gets an account flagged. The Chat Bridge gives traders a better place to talk, and lets you switch Steam chat off per bot.
 
@@ -468,7 +468,7 @@ If a trader reports a problem and that line is missing, Discord never reached th
 
 Live feed of all Steam chat messages and support requests the bot receives. Commands are logged with the user's Steam ID and response.
 
-![Chat Monitor](https://www.steamtradebots.com/assets/images/Bots/SteamGemBot/ChatMonitor.png?v=1798215955)
+![Chat Monitor](https://www.steamtradebots.com/assets/images/Bots/SteamGemBot/ChatMonitor.png?v=1798375619)
 
 
 ## Maintenance
@@ -482,7 +482,7 @@ Manage the bot's friend list automatically. Configure:
 - **Spam protection**: time out, and later unfriend, people who send too many messages. Off by default
 - **Steam Chat**: whether the bot answers traders on Steam at all. On by default, see [What changes on Steam](#what-changes-on-steam)
 
-![Maintenance](https://www.steamtradebots.com/assets/images/Bots/SteamGemBot/Maintenance.png?v=1798215798)
+![Maintenance](https://www.steamtradebots.com/assets/images/Bots/SteamGemBot/Maintenance.png?v=1798375619)
 
 
 ## Logs
@@ -491,7 +491,7 @@ Raw bot log output. Shows INFO, WARN, and ERROR entries. Supports one-click clea
 
 The **🛟 Support Report** button gathers everything support needs - app version, OS, bot state, and the recent log - into one report, copied to your clipboard and saved as a file. Passwords, secrets, and API keys are never included. If something goes wrong, send that one paste instead of screenshots.
 
-![Logs](https://www.steamtradebots.com/assets/images/Bots/SteamGemBot/Logs.png?v=1798215798)
+![Logs](https://www.steamtradebots.com/assets/images/Bots/SteamGemBot/Logs.png?v=1798375619)
 
 
 ## Chat Commands
